@@ -443,7 +443,7 @@ def display_multilingual():
         st.caption(f"{len(text):,} characters · Input language is not automatically verified")
         # Multilingual models were trained/evaluated using their established preprocessing.
         # Keep slang normalization opt-in to preserve the default inference behavior.
-        multi_norm = st.toggle("🧹 Normalize chat slang (Kaggle dataset)", value=False, key="multi_slang_toggle", help="Optional text expansion. May change predictions; not part of the reported test metrics.")
+        multi_norm = st.toggle("🧹 Robust Multilingual Preprocessing (Slang, Disguises & Elongation)", value=True, key="multi_slang_toggle", help="Expands chat slang, restores masked profanity (e.g. b*bi -> babi), fixes elongation (e.g. sialllll -> sial), and handles compound swear words.")
         multi_text = text.strip()
         if multi_norm and multi_text:
             try:
@@ -661,7 +661,7 @@ if page == "🔍 Detection Studio":
         st.caption("Review and correct any OCR mistakes before classification.")
         text = st.text_area("Editable extracted text", key="ocr_editable", height=150)
 
-    english_norm = st.toggle("🧹 Enable Kaggle slang normalization", value=True, key="english_slang_toggle", help="Expand chat abbreviations before prediction; the model was not necessarily trained on the expanded text.")
+    english_norm = st.toggle("🧹 Robust NLP Preprocessing (Slang, Disguises & Elongation)", value=True, key="english_slang_toggle", help="Expands internet slang (u->you, fr->for real), reduces repeated letters (fuckassss->fuckass), restores censored words (f*ck->fuck), and splits compound swear words (fuckass->fuck ass).")
     if text.strip():
         try:
             english_processed_preview = process_text(text.strip()) if english_norm else text.strip()
