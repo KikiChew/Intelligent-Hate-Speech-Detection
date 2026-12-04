@@ -27,10 +27,6 @@ Thumbs.db
 *.tmp
 *.bak
 
-
-# XLM-R large model weights
-/part_b/multilingual/results/xlmr_multilingual_full/model/model.safetensors
-
 # Old XLM-R checkpoints and sample model
 /part_b/multilingual/results/xlmr_multilingual/checkpoints/
 /part_b/multilingual/results/xlmr_multilingual/model/
